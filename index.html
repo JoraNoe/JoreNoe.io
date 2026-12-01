@@ -1505,13 +1505,13 @@
                             aria-label="GitHub">
                             <i data-lucide="github"></i>
                         </a>
-                        <a href="https://t.me/jorenoe" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                        <!-- <a href="https://t.me/jorenoe" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
                             <i data-lucide="send"></i>
                         </a>
                         <a href="https://jorenoe.gitbook.io/jorenoe-docs" target="_blank" rel="noopener noreferrer"
                             aria-label="Documentation">
                             <i data-lucide="book-open"></i>
-                        </a>
+                        </a> -->
                     </div>
                 </div>
 
@@ -2029,225 +2029,225 @@
         // 1. GitHub Issues 配置
         // ==========================================
 
-        const CONFIG = {
-            owner: "JoraNoe",
-            repo: "JoreNoe.io",
-            label: "post",
-            pageSize: 6
-        };
+        // const CONFIG = {
+        //     owner: "JoraNoe",
+        //     repo: "JoreNoe.io",
+        //     label: "post",
+        //     pageSize: 6
+        // };
 
-        let currentPage = 1;
-        let totalPages = 1;
-        let isLoading = false;
+        // let currentPage = 1;
+        // let totalPages = 1;
+        // let isLoading = false;
 
-        const updatesGrid = document.getElementById("updatesGrid");
-        const pagination = document.getElementById("pagination");
-        const prevPage = document.getElementById("prevPage");
-        const nextPage = document.getElementById("nextPage");
-        const pageInfo = document.getElementById("pageInfo");
+        // const updatesGrid = document.getElementById("updatesGrid");
+        // const pagination = document.getElementById("pagination");
+        // const prevPage = document.getElementById("prevPage");
+        // const nextPage = document.getElementById("nextPage");
+        // const pageInfo = document.getElementById("pageInfo");
 
-        // HTML 转义，避免把 Issue 内容当成 HTML 执行
-        function escapeHTML(value = "") {
-            return String(value).replace(/[&<>"']/g, char => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[char]);
-        }
+        // // HTML 转义，避免把 Issue 内容当成 HTML 执行
+        // function escapeHTML(value = "") {
+        //     return String(value).replace(/[&<>"']/g, char => ({
+        //         "&": "&amp;",
+        //         "<": "&lt;",
+        //         ">": "&gt;",
+        //         '"': "&quot;",
+        //         "'": "&#39;"
+        //     })[char]);
+        // }
 
-        // 只允许安全的网页链接
-        function safeURL(value) {
-            try {
-                const url = new URL(value);
-                if (url.protocol === "https:" || url.protocol === "http:") {
-                    return url.href;
-                }
-            } catch {
-                // 忽略无效 URL
-            }
-            return "";
-        }
+        // // 只允许安全的网页链接
+        // function safeURL(value) {
+        //     try {
+        //         const url = new URL(value);
+        //         if (url.protocol === "https:" || url.protocol === "http:") {
+        //             return url.href;
+        //         }
+        //     } catch {
+        //         // 忽略无效 URL
+        //     }
+        //     return "";
+        // }
 
-        // 轻量 Markdown 转换
-        function renderMarkdown(markdown = "") {
-            let text = escapeHTML(markdown);
+        // // 轻量 Markdown 转换
+        // function renderMarkdown(markdown = "") {
+        //     let text = escapeHTML(markdown);
 
-            // 代码块
-            text = text.replace(/```([\s\S]*?)```/g, (_, code) =>
-                `<pre><code>${code}</code></pre>`
-            );
+        //     // 代码块
+        //     text = text.replace(/```([\s\S]*?)```/g, (_, code) =>
+        //         `<pre><code>${code}</code></pre>`
+        //     );
 
-            // 行内代码
-            text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+        //     // 行内代码
+        //     text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
 
-            // 标题
-            text = text.replace(/^### (.+)$/gm, "<strong>$1</strong>");
-            text = text.replace(/^## (.+)$/gm, "<strong>$1</strong>");
-            text = text.replace(/^# (.+)$/gm, "<strong>$1</strong>");
+        //     // 标题
+        //     text = text.replace(/^### (.+)$/gm, "<strong>$1</strong>");
+        //     text = text.replace(/^## (.+)$/gm, "<strong>$1</strong>");
+        //     text = text.replace(/^# (.+)$/gm, "<strong>$1</strong>");
 
-            // 粗体和斜体
-            text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
-            text = text.replace(/\*(.*?)\*/g, "<em>$1</em>");
+        //     // 粗体和斜体
+        //     text = text.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+        //     text = text.replace(/\*(.*?)\*/g, "<em>$1</em>");
 
-            // 链接
-            text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) => {
-                const safe = safeURL(url);
-                return safe
-                    ? `<a href="${escapeHTML(safe)}" target="_blank" rel="noopener noreferrer">${label}</a>`
-                    : label;
-            });
+        //     // 链接
+        //     text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, label, url) => {
+        //         const safe = safeURL(url);
+        //         return safe
+        //             ? `<a href="${escapeHTML(safe)}" target="_blank" rel="noopener noreferrer">${label}</a>`
+        //             : label;
+        //     });
 
-            // 换行
-            text = text.replace(/\r?\n/g, "<br>");
+        //     // 换行
+        //     text = text.replace(/\r?\n/g, "<br>");
 
-            return text;
-        }
+        //     return text;
+        // }
 
-        function formatDate(dateString) {
-            const date = new Date(dateString);
-            if (Number.isNaN(date.getTime())) return "";
-            return new Intl.DateTimeFormat("zh-CN", {
-                year: "numeric",
-                month: "2-digit",
-                day: "2-digit"
-            }).format(date);
-        }
+        // function formatDate(dateString) {
+        //     const date = new Date(dateString);
+        //     if (Number.isNaN(date.getTime())) return "";
+        //     return new Intl.DateTimeFormat("zh-CN", {
+        //         year: "numeric",
+        //         month: "2-digit",
+        //         day: "2-digit"
+        //     }).format(date);
+        // }
 
-        function getCategory(issue) {
-            const labels = issue.labels.map(item => item.name);
-            const category = labels.find(name => name !== CONFIG.label);
-            return category || "动态";
-        }
+        // function getCategory(issue) {
+        //     const labels = issue.labels.map(item => item.name);
+        //     const category = labels.find(name => name !== CONFIG.label);
+        //     return category || "动态";
+        // }
 
-        function getExcerpt(body = "") {
-            return body
-                .replace(/```[\s\S]*?```/g, "")
-                .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
-                .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-                .replace(/[#>*_`~-]/g, "")
-                .replace(/\s+/g, " ")
-                .trim()
-                .slice(0, 150);
-        }
+        // function getExcerpt(body = "") {
+        //     return body
+        //         .replace(/```[\s\S]*?```/g, "")
+        //         .replace(/!\[[^\]]*\]\([^)]+\)/g, "")
+        //         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        //         .replace(/[#>*_`~-]/g, "")
+        //         .replace(/\s+/g, " ")
+        //         .trim()
+        //         .slice(0, 150);
+        // }
 
-        function renderIssue(issue) {
-            const title = escapeHTML(issue.title || "未命名动态");
-            const category = escapeHTML(getCategory(issue));
-            const excerpt = escapeHTML(getExcerpt(issue.body || "") || "暂无内容");
-            const date = formatDate(issue.created_at);
-            const url = safeURL(issue.html_url);
+        // function renderIssue(issue) {
+        //     const title = escapeHTML(issue.title || "未命名动态");
+        //     const category = escapeHTML(getCategory(issue));
+        //     const excerpt = escapeHTML(getExcerpt(issue.body || "") || "暂无内容");
+        //     const date = formatDate(issue.created_at);
+        //     const url = safeURL(issue.html_url);
 
-            return `
-            <article class="update-card">
-                <div class="update-meta">
-                    <span class="update-label">${category}</span>
-                    <span>${date}</span>
-                </div>
-                <h3>${title}</h3>
-                <p>${excerpt}</p>
-                <div class="update-footer">
-                    <span><i data-lucide="message-square" style="width:12px;display:inline-block;vertical-align:middle"></i> ${issue.comments} 评论</span>
-                    ${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">阅读全文 <i data-lucide="arrow-up-right"></i></a>` : ""}
-                </div>
-            </article>
-        `;
-        }
+        //     return `
+        //     <article class="update-card">
+        //         <div class="update-meta">
+        //             <span class="update-label">${category}</span>
+        //             <span>${date}</span>
+        //         </div>
+        //         <h3>${title}</h3>
+        //         <p>${excerpt}</p>
+        //         <div class="update-footer">
+        //             <span><i data-lucide="message-square" style="width:12px;display:inline-block;vertical-align:middle"></i> ${issue.comments} 评论</span>
+        //             ${url ? `<a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">阅读全文 <i data-lucide="arrow-up-right"></i></a>` : ""}
+        //         </div>
+        //     </article>
+        // `;
+        // }
 
-        function showFeedState(icon, message) {
-            updatesGrid.innerHTML = `
-            <div class="feed-state">
-                <i data-lucide="${icon}"></i>
-                <p>${escapeHTML(message)}</p>
-            </div>
-        `;
-            refreshIcons();
-        }
+        // function showFeedState(icon, message) {
+        //     updatesGrid.innerHTML = `
+        //     <div class="feed-state">
+        //         <i data-lucide="${icon}"></i>
+        //         <p>${escapeHTML(message)}</p>
+        //     </div>
+        // `;
+        //     refreshIcons();
+        // }
 
-        async function loadIssues(page = 1) {
-            if (isLoading) return;
-            isLoading = true;
+        // async function loadIssues(page = 1) {
+        //     if (isLoading) return;
+        //     isLoading = true;
 
-            showFeedState("loader-circle", "正在加载最新动态...");
+        //     showFeedState("loader-circle", "正在加载最新动态...");
 
-            const url = new URL(
-                `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/issues`
-            );
+        //     const url = new URL(
+        //         `https://api.github.com/repos/${CONFIG.owner}/${CONFIG.repo}/issues`
+        //     );
 
-            url.searchParams.set("state", "all");
-            url.searchParams.set("labels", CONFIG.label);
-            url.searchParams.set("per_page", CONFIG.pageSize);
-            url.searchParams.set("page", page);
-            url.searchParams.set("sort", "created");
-            url.searchParams.set("direction", "desc");
+        //     url.searchParams.set("state", "all");
+        //     url.searchParams.set("labels", CONFIG.label);
+        //     url.searchParams.set("per_page", CONFIG.pageSize);
+        //     url.searchParams.set("page", page);
+        //     url.searchParams.set("sort", "created");
+        //     url.searchParams.set("direction", "desc");
 
-            try {
-                const response = await fetch(url.toString(), {
-                    headers: {
-                        "Accept": "application/vnd.github+json"
-                    }
-                });
+        //     try {
+        //         const response = await fetch(url.toString(), {
+        //             headers: {
+        //                 "Accept": "application/vnd.github+json"
+        //             }
+        //         });
 
-                if (!response.ok) {
-                    throw new Error(
-                        response.status === 404
-                            ? "仓库不存在或 Issues 未开放"
-                            : response.status === 403
-                                ? "GitHub API 请求次数可能已达到限制，请稍后再试"
-                                : `请求失败：${response.status}`
-                    );
-                }
+        //         if (!response.ok) {
+        //             throw new Error(
+        //                 response.status === 404
+        //                     ? "仓库不存在或 Issues 未开放"
+        //                     : response.status === 403
+        //                         ? "GitHub API 请求次数可能已达到限制，请稍后再试"
+        //                         : `请求失败：${response.status}`
+        //             );
+        //         }
 
-                const issues = await response.json();
+        //         const issues = await response.json();
 
-                // GitHub Issues API 也会返回 PR，需要排除
-                const filteredIssues = issues.filter(issue => !issue.pull_request);
+        //         // GitHub Issues API 也会返回 PR，需要排除
+        //         const filteredIssues = issues.filter(issue => !issue.pull_request);
 
-                if (filteredIssues.length === 0) {
-                    if (page > 1) {
-                        currentPage = page - 1;
-                        await loadIssues(currentPage);
-                        return;
-                    }
+        //         if (filteredIssues.length === 0) {
+        //             if (page > 1) {
+        //                 currentPage = page - 1;
+        //                 await loadIssues(currentPage);
+        //                 return;
+        //             }
 
-                    showFeedState("file-text", "暂时还没有动态，欢迎稍后再来看看。");
-                    pagination.hidden = true;
-                    return;
-                }
+        //             showFeedState("file-text", "暂时还没有动态，欢迎稍后再来看看。");
+        //             pagination.hidden = true;
+        //             return;
+        //         }
 
-                updatesGrid.innerHTML = filteredIssues.map(renderIssue).join("");
+        //         updatesGrid.innerHTML = filteredIssues.map(renderIssue).join("");
 
-                currentPage = page;
+        //         currentPage = page;
 
-                // 只通过 API 返回的条数判断是否可能存在下一页
-                totalPages = filteredIssues.length < CONFIG.pageSize
-                    ? page
-                    : page + 1;
+        //         // 只通过 API 返回的条数判断是否可能存在下一页
+        //         totalPages = filteredIssues.length < CONFIG.pageSize
+        //             ? page
+        //             : page + 1;
 
-                pagination.hidden = false;
-                prevPage.disabled = page <= 1;
-                nextPage.disabled = filteredIssues.length < CONFIG.pageSize;
-                pageInfo.textContent = `第 ${page} 页`;
+        //         pagination.hidden = false;
+        //         prevPage.disabled = page <= 1;
+        //         nextPage.disabled = filteredIssues.length < CONFIG.pageSize;
+        //         pageInfo.textContent = `第 ${page} 页`;
 
-                refreshIcons();
+        //         refreshIcons();
 
-            } catch (error) {
-                console.error("GitHub Issues 加载失败：", error);
-                showFeedState("alert-circle", error.message || "加载失败，请稍后重试。");
-                pagination.hidden = true;
-            } finally {
-                isLoading = false;
-            }
-        }
+        //     } catch (error) {
+        //         console.error("GitHub Issues 加载失败：", error);
+        //         showFeedState("alert-circle", error.message || "加载失败，请稍后重试。");
+        //         pagination.hidden = true;
+        //     } finally {
+        //         isLoading = false;
+        //     }
+        // }
 
-        prevPage.addEventListener("click", () => {
-            if (currentPage > 1) loadIssues(currentPage - 1);
-        });
+        // prevPage.addEventListener("click", () => {
+        //     if (currentPage > 1) loadIssues(currentPage - 1);
+        // });
 
-        nextPage.addEventListener("click", () => {
-            if (!nextPage.disabled) loadIssues(currentPage + 1);
-        });
+        // nextPage.addEventListener("click", () => {
+        //     if (!nextPage.disabled) loadIssues(currentPage + 1);
+        // });
 
         // ==========================================
         // 2. 移动端导航
