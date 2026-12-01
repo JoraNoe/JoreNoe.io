@@ -20,6 +20,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
+    <script src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
     <script src="https://unpkg.com/lucide@latest"
         onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide@latest'"></script>
     <style>
@@ -1006,6 +1007,74 @@
             flex-wrap: wrap;
         }
 
+        .contact-section .section-heading {
+            margin-bottom: 34px;
+        }
+
+        .contact-box {
+            box-shadow: 0 20px 65px rgba(0, 0, 0, .2);
+        }
+
+        .contact-box::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            left: 50%;
+            top: -190px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: rgba(155, 131, 255, .12);
+            filter: blur(65px);
+            pointer-events: none;
+        }
+
+        .contact-box > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin-top: 28px;
+            color: var(--subtle);
+            font-size: 11px;
+        }
+
+        .contact-note i {
+            width: 13px;
+            height: 13px;
+            color: var(--purple);
+        }
+
+        .contact-action,
+        .contact-secondary {
+            min-height: 46px;
+        }
+
+        .contact-secondary > svg,
+        .contact-action > svg {
+            width: 16px;
+            height: 16px;
+            flex: 0 0 auto;
+        }
+
+        .contact-secondary .contact-external,
+        .contact-action .contact-external {
+            width: 13px;
+            height: 13px;
+            opacity: .72;
+            margin-left: 2px;
+        }
+
+        .contact-secondary:hover .contact-external,
+        .contact-action:hover .contact-external {
+            opacity: 1;
+        }
+
         /* 联系按钮沿用 Jorenoe Tools 的图标 + 文案 + 外链图标样式 */
         .contact-action,
         .contact-secondary {
@@ -1066,6 +1135,45 @@
         .footer-right i {
             width: 13px;
             color: #a58aff;
+        }
+
+
+        /* Site visit statistics */
+        .footer-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 9px 16px;
+            color: var(--subtle);
+            font-size: 11px;
+        }
+
+        .footer-stat {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .footer-stat i {
+            width: 13px;
+            height: 13px;
+            color: var(--purple);
+        }
+
+        .footer-stat strong {
+            color: #d9dcf0;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .footer-stat-divider {
+            width: 1px;
+            height: 13px;
+            background: var(--line);
         }
 
         /* Back to top */
@@ -1287,17 +1395,20 @@
 
         
         .github-link {
-            border: 1px solid #34415b;
-            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
             padding: 9px 15px;
-            color: white !important;
-            background: #151d2d;
+            color: var(--text) !important;
+            background: rgba(255, 255, 255, .035);
             transition: .25s;
         }
 
         .github-link:hover {
-            background: #202d46;
-            border-color: var(--primary);
+            background: rgba(155, 131, 255, .1);
+            border-color: rgba(155, 131, 255, .5);
             transform: translateY(-2px);
         }
 
@@ -1363,71 +1474,8 @@
             .projects-section .projects-grid { grid-template-columns:1fr; gap:14px; }
             .projects-section .project-card { min-height:0; padding:21px; }
         }
-
-        /* 关于作者 */
-
-        .about {
-            background: radial-gradient(ellipse at 50% 0%, #a8792412, transparent 65%),
-                #0b101c;
-            border-top: 1px solid #27334e;
-            border-bottom: 1px solid #27334e;
-        }
-
-        .about-card {
-            max-width: 1200px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            padding: 35px;
-            background: #111827;
-            border: 1px solid #34415b;
-            border-radius: 16px;
-        }
-
-        .avatar {
-            width: 80px;
-            height: 80px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            border-radius: 22px;
-            font-size: 30px;
-            font-weight: 800;
-            /* background: linear-gradient(135deg, #668aff, #a16ef0); */
-        }
-
-        .about-info h3 {
-            font-size: 22px;
-        }
-
-        .about-info p {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 7px;
-        }
-
-        .about-links {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin-top: 15px;
-            font-size: 12px;
-            color: #9eafff;
-        }
-
-        .about-links a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .about-links a:hover {
-            color: white;
-        }
-
-
-    </style>
+        /* Contact section uses the shared site theme */
+</style>
 </head>
 
 <body>
@@ -1449,7 +1497,7 @@
                 <a href="#skills"><i data-lucide="layers"></i>技术栈</a>
                 <a href="#projects"><i data-lucide="folder-git-2"></i>项目</a>
                 <a href="#updates"><i data-lucide="rss"></i>动态</a>
-                <a href="#about"><i data-lucide="mail"></i>联系</a>
+                <a href="#contact"><i data-lucide="mail"></i>联系我</a>
                 <a id="githubLink" href="https://github.com/JoraNoe" target="_blank" rel="noopener noreferrer"
                     class="github-link">
 
@@ -1871,113 +1919,68 @@
             </div>
         </section> -->
 
-        <!-- 关于作者 -->
-
-        <section class="about" id="about">
+        <!-- Contact -->
+        <section class="section contact-section" id="contact">
             <div class="container">
-
-                <div class="section-heading" style="justify-content:center;text-align:center;">
-
-                    <div>
-                        <h2>About Me</h2>
-                        <p>Independent Developer</p>
+                <div class="section-heading reveal">
+                    <div class="eyebrow">
+                        <i data-lucide="send"></i>
+                        GET IN TOUCH
                     </div>
-
+                    <h2 class="section-title">联系 <span class="gradient-text">我</span></h2>
+                    <p class="section-desc">如果你对我的项目、技术或合作方向感兴趣，欢迎通过以下方式联系。</p>
                 </div>
 
-                <div class="about-card">
-
-                    <div class="avatar">
-                        <img src="./assets/android-chrome-512x512.png" width="80" height="80" />
+                <div class="contact-box reveal">
+                    <div class="contact-icon">
+                        <i data-lucide="message-circle"></i>
                     </div>
 
-                    <div class="about-info">
+                    <h2>Let's <span class="gradient-text">Connect.</span></h2>
+                    <p>
+                        一名热爱技术的独立开发者，专注于 .NET、C#、ASP.NET Core
+                        及 Windows 桌面应用开发。期待与你交流技术、分享想法。
+                    </p>
 
-                        <h3>Jorenoe</h3>
+                    <div class="contact-links">
+                        <a href="https://t.me/jorenoe" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-primary contact-action">
+                            <i data-lucide="send"></i>
+                            Telegram
+                            <i data-lucide="external-link" class="contact-external"></i>
+                        </a>
 
-                        <p>
-                            一名热爱技术的独立开发者。
-                            专注于 .NET、C#、ASP.NET Core
-                            及 Windows 桌面应用开发。
-                            💻 热衷于 .NET / C# 技术生态
+                        <a href="https://github.com/JoraNoe" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline contact-secondary">
+                            <i data-lucide="github"></i>
+                            GitHub
+                            <i data-lucide="external-link" class="contact-external"></i>
+                        </a>
 
-                            ⚙️ 专注于 ASP.NET Core、后端开发与系统架构
+                        <a href="https://jorenoe.gitbook.io/jorenoe-docs" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline contact-secondary">
+                            <i data-lucide="book-open"></i>
+                            技术文档
+                            <i data-lucide="external-link" class="contact-external"></i>
+                        </a>
 
-                            🖥️ 喜欢 Windows 桌面应用及系统工具开发
+                        <a href="https://www.nuget.org/packages/JoreNoe/" target="_blank" rel="noopener noreferrer"
+                            class="btn btn-outline contact-secondary">
+                            <i data-lucide="package"></i>
+                            NuGet
+                            <i data-lucide="external-link" class="contact-external"></i>
+                        </a>
+                    </div>
 
-                            🧰 喜欢开发实用工具，对就是喜欢 乱整
-
-                            🚀 崇尚简洁、实用、高效的开发理念
-
-                            🔍 对新技术保持好奇，喜欢研究，也喜欢折腾
-                        </p>
-
-                        <!-- <p>
-                            —— Jorenoe
-                        </p> -->
-
-                        <div class="about-links">
-
-                            <a id="heroGithub" href="https://github.com/JoraNoe" target="_blank"
-                                rel="noopener noreferrer" class="btn btn-outline">
-
-                                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                                    <path
-                                        d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.62 1.21 3.26.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.61 5.23-5.1 5.51.4.35.76 1.02.76 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9z" />
-                                </svg>
-
-                                访问 GitHub
-                                <i data-lucide="external-link"></i>
-                            </a>
-
-                            <a id="heroGithub" href="https://jorenoe.gitbook.io/jorenoe-docs" target="_blank"
-                                rel="noopener noreferrer" class="btn btn-outline">
-
-                                <i data-lucide="globe"></i>
-
-                                访问Nuget包docs文档
-                                <i data-lucide="external-link"></i>
-                            </a>
-
-                            <a href="https://www.nuget.org/packages/JoreNoe/" target="_blank" rel="noopener noreferrer"
-                                class="btn btn-outline nuget-btn">
-
-                                <svg width="21" height="21" viewBox="0 0 24 24" fill="none"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="2" y="2" width="20" height="20" rx="6" fill="#004880" />
-                                    <circle cx="8" cy="8" r="2" fill="#FFFFFF" />
-                                    <circle cx="15.5" cy="15.5" r="4.5" fill="#FFFFFF" />
-                                    <circle cx="15.5" cy="15.5" r="1.5" fill="#004880" />
-                                </svg>
-
-                                个人 NuGet 包
-
-                                <i data-lucide="external-link"></i>
-                            </a>
-
-                            <a href="https://t.me/jorenoe" target="_blank" rel="noopener noreferrer"
-                                class="btn btn-outline nuget-btn">
-
-                                <i data-lucide="send"></i>
-                                联系我
-                                <i data-lucide="external-link"></i>
-                            </a>
-
-
-
-                            <!-- <a href="https://jorenoe.top" target="_blank" rel="noopener noreferrer">
-                                <i data-lucide="globe"></i>
-                                Personal Website（好像挂了，没钱卖服务器，就这样吧）
-                            </a> -->
-
-                        </div>
+                    <div class="contact-note">
+                        <i data-lucide="heart"></i>
+                        感谢访问 Jorenoe 的个人主页
                     </div>
                 </div>
-
             </div>
         </section>
 
-    </main>
+</main>
 
     <!-- Footer -->
     <footer>
@@ -1985,6 +1988,17 @@
             <div>
                 <span class="footer-brand">Jorenoe.</span>
                 <span> © <span id="year"></span> All Rights Reserved.</span>
+            </div>
+            <div class="footer-stats" aria-label="网站访问统计">
+                <span class="footer-stat">
+                    <i data-lucide="chart-no-axes-column-increasing" aria-hidden="true"></i>
+                    累计访问 <strong id="busuanzi_site_pv">统计中...</strong> 次
+                </span>
+                <span class="footer-stat-divider" aria-hidden="true"></span>
+                <span class="footer-stat">
+                    <i data-lucide="users" aria-hidden="true"></i>
+                    累计访客 <strong id="busuanzi_site_uv">统计中...</strong> 人
+                </span>
             </div>
             <div class="footer-right">
                 <i data-lucide="heart"></i>
@@ -2339,6 +2353,19 @@
         window.addEventListener("load", refreshIcons, { once: true });
         handleScroll();
         loadIssues(1);
+    </script>
+
+
+    <script>
+        // 不蒜子加载失败时，不让“统计中...”永久显示；统计服务恢复后会自动显示真实数据。
+        window.setTimeout(() => {
+            ["busuanzi_site_pv", "busuanzi_site_uv"].forEach(id => {
+                const element = document.getElementById(id);
+                if (element && element.textContent.trim() === "统计中...") {
+                    element.textContent = "暂不可用";
+                }
+            });
+        }, 8000);
     </script>
 
 </body>
