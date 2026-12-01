@@ -1364,6 +1364,69 @@
             .projects-section .project-card { min-height:0; padding:21px; }
         }
 
+        /* 关于作者 */
+
+        .about {
+            background: radial-gradient(ellipse at 50% 0%, #a8792412, transparent 65%),
+                #0b101c;
+            border-top: 1px solid #27334e;
+            border-bottom: 1px solid #27334e;
+        }
+
+        .about-card {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            padding: 35px;
+            background: #111827;
+            border: 1px solid #34415b;
+            border-radius: 16px;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 22px;
+            font-size: 30px;
+            font-weight: 800;
+            /* background: linear-gradient(135deg, #668aff, #a16ef0); */
+        }
+
+        .about-info h3 {
+            font-size: 22px;
+        }
+
+        .about-info p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .about-links {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 12px;
+            color: #9eafff;
+        }
+
+        .about-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .about-links a:hover {
+            color: white;
+        }
+
+
     </style>
 </head>
 
@@ -1808,15 +1871,52 @@
             </div>
         </section> -->
 
-        <!-- Contact -->
-        <section class="section" id="contact">
-            <div class="container">
-                <div class="contact-box reveal">
-                    <div class="contact-icon"><i data-lucide="send"></i></div>
-                    <h2>Let's <span class="gradient-text">Connect.</span></h2>
-                    <p>如果你对我的项目或技术内容感兴趣，欢迎交流。</p>
+        <!-- 关于作者 -->
 
-                    <div class="about-links">
+        <section class="about" id="about">
+            <div class="container">
+
+                <div class="section-heading" style="justify-content:center;text-align:center;">
+
+                    <div>
+                        <h2>About Me</h2>
+                        <p>Independent Developer</p>
+                    </div>
+
+                </div>
+
+                <div class="about-card">
+
+                    <div class="avatar">
+                        <img src="./assets/android-chrome-512x512.png" width="80" height="80" />
+                    </div>
+
+                    <div class="about-info">
+
+                        <h3>Jorenoe</h3>
+
+                        <p>
+                            一名热爱技术的独立开发者。
+                            专注于 .NET、C#、ASP.NET Core
+                            及 Windows 桌面应用开发。
+                            💻 热衷于 .NET / C# 技术生态
+
+                            ⚙️ 专注于 ASP.NET Core、后端开发与系统架构
+
+                            🖥️ 喜欢 Windows 桌面应用及系统工具开发
+
+                            🧰 喜欢开发实用工具，对就是喜欢 乱整
+
+                            🚀 崇尚简洁、实用、高效的开发理念
+
+                            🔍 对新技术保持好奇，喜欢研究，也喜欢折腾
+                        </p>
+
+                        <!-- <p>
+                            —— Jorenoe
+                        </p> -->
+
+                        <div class="about-links">
 
                             <a id="heroGithub" href="https://github.com/JoraNoe" target="_blank"
                                 rel="noopener noreferrer" class="btn btn-outline">
@@ -1871,7 +1971,9 @@
                             </a> -->
 
                         </div>
+                    </div>
                 </div>
+
             </div>
         </section>
 
